@@ -1,0 +1,6 @@
+{
+  "name": "Polyglot AI",
+  "description": "One AI. Every Language. Endless Possibilities. A multilingual AI chatbot powered by Google Gemini with real-time language detection, voice input, and Read Aloud.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

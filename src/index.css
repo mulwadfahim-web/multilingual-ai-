@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Subtle tactical orbital grid backdrop for dark mode */
+.dark .doom-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.08), transparent 55%),
+    linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.doom-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.06), transparent 55%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Custom subtle scrollbars */
+.polyglot-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.polyglot-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.polyglot-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+}
+
+.polyglot-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(56, 189, 248, 0.45);
+}
+
+/* Markdown prose refinements with RTL support */
+.polyglot-prose {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  word-break: break-word;
+}
+
+.polyglot-prose h1,
+.polyglot-prose h2,
+.polyglot-prose h3,
+.polyglot-prose h4 {
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+}
+
+.polyglot-prose h1:first-child,
+.polyglot-prose h2:first-child,
+.polyglot-prose h3:first-child,
+.polyglot-prose p:first-child {
+  margin-top: 0;
+}
+
+.polyglot-prose p {
+  margin-top: 0.65em;
+  margin-bottom: 0.65em;
+}
+
+.polyglot-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.polyglot-prose ul,
+.polyglot-prose ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.65em;
+  padding-inline-start: 1.35rem;
+}
+
+.polyglot-prose ul {
+  list-style-type: disc;
+}
+
+.polyglot-prose ol {
+  list-style-type: decimal;
+}
+
+.polyglot-prose li {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.polyglot-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.85em;
+  margin-bottom: 0.85em;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.polyglot-prose th,
+.polyglot-prose td {
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+
+.polyglot-prose th {
+  font-weight: 600;
+  background-color: rgba(56, 189, 248, 0.08);
+}
+
+.polyglot-prose blockquote {
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  background-color: rgba(34, 211, 238, 0.05);
+  border-radius: 0.625rem;
+  padding: 0.65rem 0.9rem;
+  margin: 0.75em 0;
+}
+
+.polyglot-prose hr {
+  border-color: rgba(56, 189, 248, 0.2);
+  margin: 1rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
